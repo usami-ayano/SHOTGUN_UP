@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#262135"/>
+      <stop offset="100%" stop-color="#110e19"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="55%" stop-color="#f2b844"/>
+      <stop offset="100%" stop-color="#c46a1c"/>
+    </linearGradient>
+    <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe875"/>
+      <stop offset="55%" stop-color="#ff6b35"/>
+      <stop offset="100%" stop-color="#c81e2b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#bg)" stroke="#e8b648" stroke-width="3"/>
+  <!-- Upward Recoil Arrow / Rocket Thrust -->
+  <path d="M32 10 L49 32 L39 32 L39 46 L25 46 L25 32 L15 32 Z" fill="url(#gold)" stroke="#120f16" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Shotgun Blast Plume below -->
+  <path d="M23 48 L32 58 L41 48 L35 50 L32 45 L29 50 Z" fill="url(#fire)"/>
+</svg>

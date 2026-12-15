@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHOTGUN UP! ― 撃って登るだけ ―</title>
+    <meta
+      name="description"
+      content="撃てば昇る。外せば落ちる。二連ショットガンの反動だけで2,500mの天を目指す、爽快＆絶叫の高難度ブラウザ登山アクション！全50実績・練習モード・登頂グラフPNG出力搭載。"
+    />
+    <meta name="theme-color" content="#14131c" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SHOTGUN UP! ― 撃って登るだけ ―" />
+    <meta
+      property="og:description"
+      content="ショットガンの反動だけで2,500mの天を目指せ！爽快ギミック連鎖＆絶叫の高難度・無料ブラウザ登山アクション（実況・配信OK）"
+    />
+    <meta property="og:image" content="./ogp.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SHOTGUN UP! ― 撃って登るだけ ―" />
+    <meta
+      name="twitter:description"
+      content="撃てば昇る。外せば落ちる。二連ショットガンの反動だけで登りきる無料ブラウザ登山アクション！"
+    />
+    <meta name="twitter:image" content="./ogp.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=Noto+Sans+JP:wght@700;900&family=Oswald:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-CHsWbZ7r.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-hyxVRAPL.css">
+  </head>
+  <body>
+    <main class="stage-viewport">
+      <div class="stage-shell">
+        <canvas id="stage-canvas" width="1280" height="720"></canvas>
+
+        <!-- ULTRA-MINIMAL CLIMB HUD -->
+        <header class="climb-hud" id="climb-hud" style="display: none">
+          <div class="alt-card">
+            <div class="alt-top-row">
+              <span class="stage-chip" id="hud-stage-chip">ST1</span>
+              <strong class="alt-big" id="hud-alt">0m</strong>
+              <span class="alt-target" id="hud-goal">/ 2,500m</span>
+              <span class="mode-chip" id="hud-mode-chip">ガチ</span>
+            </div>
+            <div class="alt-meta">
+              <span id="hud-biome">路地裏スラム</span>
+              <span>·</span>
+              <span id="hud-best">BEST 0m</span>
+              <span>·</span>
+              <span id="hud-relics">黄金薬莢 0/10</span>
+              <span>·</span>
+              <span id="hud-time">00:00</span>
+            </div>
+          </div>
+
+          <div class="hud-actions">
+            <button type="button" class="mini-btn practice-only" id="btn-respawn" style="display: none">
+              旗へ復帰 [R]
+            </button>
+            <button type="button" class="mini-btn" id="btn-achievements">実績</button>
+            <button type="button" class="mini-btn" id="btn-graph">記録グラフ</button>
+            <button type="button" class="mini-btn" id="btn-mute">音: ON</button>
+            <button type="button" class="mini-btn" id="btn-home">タイトル</button>
+          </div>
+        </header>
+
+        <!-- FRAMELESS ATMOSPHERIC TITLE OVERLAY -->
+        <div class="title-overlay" id="title-overlay">
+          <div class="title-scrim"></div>
+          <div class="title-content">
+            <div class="title-eyebrow" id="title-eyebrow">SHOTGUN RECOIL CLIMBER // 0m TO 2,500m</div>
+            <h1 class="title-logo">
+              <span class="logo-en">SHOTGUN <span class="logo-up">UP!</span></span>
+              <span class="logo-jp">撃って登るだけ。</span>
+            </h1>
+            <p class="title-tagline" id="title-tagline">
+              <strong>撃てば昇る。外せば落ちる。</strong>
+              二連ラッパ銃の反動だけで空域を登りきり、頂上の黄金の鐘を撃ち抜け。
+            </p>
+
+            <!-- PROGRESSIVE STAGE SELECTOR (hidden until Stage 2+ is unlocked!) -->
+            <div class="stage-selector" id="stage-selector" style="display: none">
+              <button type="button" class="stage-card active" data-select-stage="1">
+                <div class="stage-card-head">
+                  <span class="st-code">STAGE 1</span>
+                  <span class="st-diff">標準</span>
+                </div>
+                <strong class="st-name">黎明の鉄塔</strong>
+                <span class="st-meta">2,500m · 全10空域</span>
+              </button>
+              <button type="button" class="stage-card" data-select-stage="2" style="display: none">
+                <div class="stage-card-head">
+                  <span class="st-code">STAGE 2</span>
+                  <span class="st-diff">標準・別ルート</span>
+                </div>
+                <strong class="st-name">紅蓮の魔導要塞</strong>
+                <span class="st-meta">2,500m · 全10空域</span>
+              </button>
+              <button type="button" class="stage-card hell" data-select-stage="3" style="display: none">
+                <div class="stage-card-head">
+                  <span class="st-code">STAGE 3</span>
+                  <span class="st-diff hell">最難関</span>
+                </div>
+                <strong class="st-name">終焉の虚空尖塔</strong>
+                <span class="st-meta">5,000m · 全16空域</span>
+              </button>
+            </div>
+
+            <!-- GUNNER SKIN & ACHIEVEMENT STRIP -->
+            <div class="skin-strip" id="skin-strip">
+              <div class="skin-strip-head">
+                <span class="skin-strip-lbl">ガンナースキン</span>
+                <button type="button" class="ach-counter-btn" id="btn-title-ach">実績 0/50（一覧を見る）</button>
+              </div>
+              <div class="skin-row" id="skin-row"></div>
+            </div>
+
+            <div class="controls-strip">
+              <div class="ctrl-item">
+                <b>左クリック</b>
+                <span>1発反動ジャンプ</span>
+              </div>
+              <div class="ctrl-item">
+                <b>右クリック / 長押し</b>
+                <span>2連撃 / チャージ龍砲</span>
+              </div>
+              <div class="ctrl-item">
+                <b>SPACE / SHIFT</b>
+                <span>空中スロー集中照準</span>
+              </div>
+              <div class="ctrl-item">
+                <b>リング・鐘・バンパー</b>
+                <span>加速・全リロード連鎖</span>
+              </div>
+            </div>
+
+            <div class="cta-col">
+              <button type="button" class="btn-main resume" id="btn-resume" style="display: none">
+                前回の続きから再開
+              </button>
+              <button type="button" class="btn-main hardcore" id="btn-start-hardcore">
+                ガチ登頂スタート（無復活・真の記録）
+              </button>
+              <div class="cta-row">
+                <button type="button" class="btn-main tutorial" id="btn-start-tutorial">
+                  チュートリアル（かんたん入門・3発）
+                </button>
+                <button type="button" class="btn-main practice" id="btn-start-practice">
+                  練習モード（各エリア旗あり）
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ELEVATION GRAPH & SUMMIT / TUTORIAL GRADUATION MODAL -->
+        <div class="modal-backdrop" id="graph-modal"></div>
+      </div>
+    </main>
+
+  </body>
+</html>
