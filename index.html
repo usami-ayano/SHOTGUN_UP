@@ -3,166 +3,204 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SHOTGUN UP! ― 撃って登るだけ ―</title>
+    <title>中身、見ますね。 ― MIDNIGHT X-RAY ―</title>
     <meta
       name="description"
-      content="撃てば昇る。外せば落ちる。二連ショットガンの反動だけで2,500mの天を目指す、爽快＆絶叫の高難度ブラウザ登山アクション！全50実績・練習モード・登頂グラフPNG出力搭載。"
+      content="深夜の第零ターミナル第四保安検査場。X線透視スキャナで手荷物の奥に潜む禁制品・時限爆弾・そして「説明のつかない異変」を見抜く、全21夜＋ハードコア搭載の無料ブラウザ・サイコスリラー検査ゲーム。"
     />
-    <meta name="theme-color" content="#14131c" />
+    <meta name="theme-color" content="#06080c" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="SHOTGUN UP! ― 撃って登るだけ ―" />
+    <meta property="og:title" content="中身、見ますね。 ― MIDNIGHT X-RAY ―" />
     <meta
       property="og:description"
-      content="ショットガンの反動だけで2,500mの天を目指せ！爽快ギミック連鎖＆絶叫の高難度・無料ブラウザ登山アクション（実況・配信OK）"
+      content="深夜2時の空港X線保安検査。武器、時限爆弾、擬態、そして鞄の中からこちらを見つめる「何か」を見抜け。全21夜＋ハードコア深淵領域搭載（無料ブラウザゲーム／実況・配信OK）"
     />
     <meta property="og:image" content="./ogp.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SHOTGUN UP! ― 撃って登るだけ ―" />
+    <meta name="twitter:title" content="中身、見ますね。 ― MIDNIGHT X-RAY ―" />
     <meta
       name="twitter:description"
-      content="撃てば昇る。外せば落ちる。二連ショットガンの反動だけで登りきる無料ブラウザ登山アクション！"
+      content="深夜のX線スキャナで禁制品と異変を見抜く無料ブラウザ・サイコスリラー保安検査ゲーム。全21夜・マルチエンディング・図鑑53種・ハードコア搭載。"
     />
     <meta name="twitter:image" content="./ogp.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=Noto+Sans+JP:wght@700;900&family=Oswald:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@500;700;900&family=Oswald:wght@700&family=Shippori+Mincho:wght@600;800&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BOy0dtjp.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dv4QFSmN.css">
+    <style>
+      html, body { background: #06080c; color: #f1f5f9; }
+      .menu-item, .title-sound-btn { background: transparent; border: 0; color: inherit; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-BlNLjWW8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dq3Ob7xI.css">
   </head>
   <body>
-    <main class="stage-viewport">
-      <div class="stage-shell">
-        <canvas id="stage-canvas" width="1280" height="720"></canvas>
+    <main class="viewport-shell">
+      <div class="booth-frame">
+        <canvas id="game-canvas" width="1280" height="720"></canvas>
 
-        <!-- ULTRA-MINIMAL CLIMB HUD -->
-        <header class="climb-hud" id="climb-hud" style="display: none">
-          <div class="alt-card">
-            <div class="alt-top-row">
-              <span class="stage-chip" id="hud-stage-chip">ST1</span>
-              <strong class="alt-big" id="hud-alt">0m</strong>
-              <span class="alt-target" id="hud-goal">/ 2,500m</span>
-              <span class="mode-chip" id="hud-mode-chip">ガチ</span>
+        <!-- TOP ANALOG SECURITY HUD -->
+        <header class="top-hud" id="top-hud" style="display: none">
+          <div class="hud-left">
+            <div class="night-badge" id="hud-night">第1夜 // 00:00</div>
+            <div class="stat-pill">
+              <span class="pill-lbl">検査</span>
+              <strong id="hud-quota">0 / 7</strong>
             </div>
-            <div class="alt-meta">
-              <span id="hud-biome">路地裏スラム</span>
-              <span>·</span>
-              <span id="hud-best">BEST 0m</span>
-              <span>·</span>
-              <span id="hud-relics">黄金薬莢 0/10</span>
-              <span>·</span>
-              <span id="hud-time">00:00</span>
+            <div class="stat-pill money">
+              <span class="pill-lbl">報酬</span>
+              <strong id="hud-money">¥0</strong>
+            </div>
+            <div class="stat-pill streak" id="hud-streak-wrap" style="display: none">
+              <strong id="hud-streak">0連続</strong>
+            </div>
+            <div class="stat-pill audit" id="hud-audit-wrap" style="display: none">
+              <span class="pill-lbl">監査</span>
+              <strong id="hud-audit">0%</strong>
             </div>
           </div>
 
-          <div class="hud-actions">
-            <button type="button" class="mini-btn practice-only" id="btn-respawn" style="display: none">
-              旗へ復帰 [R]
-            </button>
-            <button type="button" class="mini-btn" id="btn-achievements">実績</button>
-            <button type="button" class="mini-btn x-hud-btn" id="btn-graph">𝕏 記録・ポスト</button>
-            <button type="button" class="mini-btn" id="btn-mute">音: ON</button>
-            <button type="button" class="mini-btn" id="btn-home">タイトル</button>
+          <div class="strike-lamps" id="strike-lamps" title="警告ランプ（上限でクビ）"></div>
+
+          <div class="hud-right">
+            <button type="button" class="hud-btn" id="btn-hud-dex">図鑑 0/53</button>
+            <button type="button" class="hud-btn" id="btn-mute">音: ON</button>
+            <button type="button" class="hud-btn" id="btn-home">タイトル</button>
           </div>
         </header>
 
-        <!-- FRAMELESS ATMOSPHERIC TITLE OVERLAY -->
+        <!-- BOTTOM TACTILE ANALOG INSPECTION DESK (Never obscures conveyor!) -->
+        <section class="desk-console" id="desk-console" style="display: none">
+          <!-- Tonight's Forbidden Rules Clipboard -->
+          <div class="rules-board">
+            <div class="rules-head">
+              <strong>今夜の没収対象</strong>
+              <span class="density-legend">
+                <i class="dot metal"></i>青:金属
+                <i class="dot org"></i>橙:有機/爆薬
+                <i class="dot bone"></i>白:骨/異変
+              </span>
+            </div>
+            <div class="rules-chips" id="rules-chips"></div>
+          </div>
+
+          <!-- Big Physical Arcade PASS & SEIZE Buttons -->
+          <div class="judge-pad">
+            <button type="button" class="arcade-btn pass" id="btn-pass">
+              <span class="btn-key">[A / ←]</span>
+              <strong>通過 PASS</strong>
+              <small>無害・フェイント品</small>
+            </button>
+            <button type="button" class="arcade-btn seize" id="btn-seize">
+              <span class="btn-key">[D / → / 右クリック]</span>
+              <strong>没収 SEIZE</strong>
+              <small>禁制品・異変を隔離</small>
+            </button>
+          </div>
+
+          <!-- Belt Brake Pedal, Capacitor Gauge & 3-Mode X-Ray Filter Switch -->
+          <div class="brake-unit">
+            <div class="filter-strip" title="マウスホイール / Q・W・E でX線モード切替">
+              <button type="button" class="filter-btn std active" id="btn-mode-std" data-scan-mode="standard">
+                <b>[Q] 標準</b>
+              </button>
+              <button type="button" class="filter-btn metal" id="btn-mode-metal" data-scan-mode="metal">
+                <b>[W] 金属</b>
+              </button>
+              <button type="button" class="filter-btn bio" id="btn-mode-bio" data-scan-mode="bio">
+                <b>[E] 生体</b>
+              </button>
+            </div>
+            <button type="button" class="brake-btn" id="btn-brake">
+              <span class="btn-key">[SPACE 長押し]</span>
+              <strong>ベルト減速</strong>
+            </button>
+            <div class="brake-bar-track">
+              <div class="brake-bar-fill" id="brake-bar-fill" style="width: 100%"></div>
+            </div>
+            <div class="brake-hint">ホイール/QWE: 波長切替 / 左クリック: マーク・鉛透過・爆弾解体</div>
+          </div>
+        </section>
+
+        <!-- AUTHENTIC INDIE HORROR/THRILLER TITLE OVERLAY (Live interactive X-ray trunk on right) -->
         <div class="title-overlay" id="title-overlay">
           <div class="title-scrim"></div>
-          <div class="title-content">
-            <div class="title-eyebrow" id="title-eyebrow">SHOTGUN RECOIL CLIMBER // 0m TO 2,500m</div>
-            <h1 class="title-logo">
-              <span class="logo-en">SHOTGUN <span class="logo-up">UP!</span></span>
-              <span class="logo-jp">撃って登るだけ。</span>
-            </h1>
-            <p class="title-tagline" id="title-tagline">
-              <strong>撃てば昇る。外せば落ちる。</strong>
-              二連ラッパ銃の反動だけで空域を登りきり、頂上の黄金の鐘を撃ち抜け。
-            </p>
+          <div class="title-scanlines"></div>
 
-            <!-- PROGRESSIVE STAGE SELECTOR (hidden until Stage 2+ is unlocked!) -->
-            <div class="stage-selector" id="stage-selector" style="display: none">
-              <button type="button" class="stage-card active" data-select-stage="1">
-                <div class="stage-card-head">
-                  <span class="st-code">STAGE 1</span>
-                  <span class="st-diff">標準</span>
-                </div>
-                <strong class="st-name">黎明の鉄塔</strong>
-                <span class="st-meta">2,500m · 全10空域</span>
-              </button>
-              <button type="button" class="stage-card" data-select-stage="2" style="display: none">
-                <div class="stage-card-head">
-                  <span class="st-code">STAGE 2</span>
-                  <span class="st-diff">標準・別ルート</span>
-                </div>
-                <strong class="st-name">紅蓮の魔導要塞</strong>
-                <span class="st-meta">2,500m · 全10空域</span>
-              </button>
-              <button type="button" class="stage-card hell" data-select-stage="3" style="display: none">
-                <div class="stage-card-head">
-                  <span class="st-code">STAGE 3</span>
-                  <span class="st-diff hell">最難関</span>
-                </div>
-                <strong class="st-name">終焉の虚空尖塔</strong>
-                <span class="st-meta">5,000m · 全16空域</span>
-              </button>
-            </div>
-
-            <!-- GUNNER SKIN & ACHIEVEMENT STRIP -->
-            <div class="skin-strip" id="skin-strip">
-              <div class="skin-strip-head">
-                <span class="skin-strip-lbl">ガンナースキン</span>
-                <div class="skin-strip-actions">
-                  <button type="button" class="ach-counter-btn" id="btn-title-ach">実績 0/50（一覧を見る）</button>
-                  <button type="button" class="ach-counter-btn x-title-btn" id="btn-title-share">𝕏 戦績パスポート</button>
-                </div>
-              </div>
-              <div class="skin-row" id="skin-row"></div>
-            </div>
-
-            <div class="controls-strip">
-              <div class="ctrl-item">
-                <b>左クリック</b>
-                <span>1発反動ジャンプ</span>
-              </div>
-              <div class="ctrl-item">
-                <b>右クリック / 長押し</b>
-                <span>2連撃 / チャージ龍砲</span>
-              </div>
-              <div class="ctrl-item">
-                <b>SPACE / SHIFT</b>
-                <span>空中スロー集中照準</span>
-              </div>
-              <div class="ctrl-item">
-                <b>リング・鐘・バンパー</b>
-                <span>加速・全リロード連鎖</span>
-              </div>
-            </div>
-
-            <div class="cta-col">
-              <button type="button" class="btn-main resume" id="btn-resume" style="display: none">
-                前回の続きから再開
-              </button>
-              <button type="button" class="btn-main hardcore" id="btn-start-hardcore">
-                ガチ登頂スタート（無復活・真の記録）
-              </button>
-              <div class="cta-row">
-                <button type="button" class="btn-main tutorial" id="btn-start-tutorial">
-                  チュートリアル（かんたん入門・3発）
-                </button>
-                <button type="button" class="btn-main practice" id="btn-start-practice">
-                  練習モード（各エリア旗あり）
-                </button>
-              </div>
-            </div>
+          <div class="title-cctv" aria-hidden="true">
+            <span class="rec-dot"></span>
+            <span>REC</span>
+            <span class="cctv-sep">CAM-04</span>
+            <span id="title-cctv-clock">02:14:08</span>
           </div>
+
+          <div class="title-stage">
+            <div class="title-head">
+              <div class="title-gate">第零ターミナル　第四保安検査場</div>
+              <h1 class="title-wordmark">
+                <span class="wordmark-jp" data-text="中身、見ますね。">中身、見ますね。</span>
+              </h1>
+              <div class="title-rule"></div>
+              <div class="wordmark-en">MIDNIGHT X-RAY</div>
+            </div>
+
+            <nav class="title-menu" aria-label="メインメニュー">
+              <button type="button" class="menu-item primary" id="btn-continue-night" style="display: none">
+                <span class="menu-bar"></span>
+                <span class="menu-label">続きから</span>
+                <span class="menu-meta" id="continue-meta"></span>
+              </button>
+              <button type="button" class="menu-item primary" id="btn-start-story">
+                <span class="menu-bar"></span>
+                <span class="menu-label" id="start-story-label">出勤する</span>
+                <span class="menu-meta" id="start-story-meta">全21夜</span>
+              </button>
+              <button type="button" class="menu-item" id="btn-start-endless" style="display: none">
+                <span class="menu-bar"></span>
+                <span class="menu-label">深夜連続勤務</span>
+                <span class="menu-meta" id="endless-meta">ENDLESS</span>
+              </button>
+              <button type="button" class="menu-item" id="btn-start-hardcore" style="display: none">
+                <span class="menu-bar"></span>
+                <span class="menu-label">特別保安勤務</span>
+                <span class="menu-meta">HARDCORE</span>
+              </button>
+
+              <div class="menu-divider"></div>
+
+              <button type="button" class="menu-item sub" id="btn-title-dex">
+                <span class="menu-bar"></span>
+                <span class="menu-label">押収記録</span>
+                <span class="menu-meta" id="dex-meta">0 / 53</span>
+              </button>
+              <button type="button" class="menu-item sub" id="btn-title-ach">
+                <span class="menu-bar"></span>
+                <span class="menu-label">勤務実績</span>
+                <span class="menu-meta" id="ach-meta">0 / 35</span>
+              </button>
+              <button type="button" class="menu-item sub" id="btn-title-share">
+                <span class="menu-bar"></span>
+                <span class="menu-label">検査官証・X共有</span>
+                <span class="menu-meta">𝕏 POST</span>
+              </button>
+            </nav>
+          </div>
+
+          <footer class="title-footer">
+            <div class="footer-id">
+              <span class="footer-rank" id="title-career-rank">見習い検査官</span>
+              <span class="footer-sep">/</span>
+              <span class="footer-meta" id="title-career-meta">累計 ¥0　／　結末 0/3</span>
+            </div>
+            <button type="button" class="title-sound-btn" id="btn-title-mute">音：ON</button>
+          </footer>
         </div>
 
-        <!-- ELEVATION GRAPH & SUMMIT / TUTORIAL GRADUATION MODAL -->
-        <div class="modal-backdrop" id="graph-modal"></div>
+        <!-- MODALS (Night Clear Shop / Encyclopedia / Victory & Fired Report Card) -->
+        <div class="modal-backdrop" id="modal-backdrop"></div>
       </div>
     </main>
 
